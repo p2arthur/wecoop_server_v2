@@ -1,73 +1,30 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="200" alt="Nest Logo" /></a>
-</p>
+# WeCoop API
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+A NestJS backend for the WeCoop social application, with feed, user, file, analytics, and Algorand-related integration modules.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://coveralls.io/github/nestjs/nest?branch=master" target="_blank"><img src="https://coveralls.io/repos/github/nestjs/nest/badge.svg?branch=master#9" alt="Coverage" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+The code combines database-backed application data with blockchain-facing services. It is a historical backend snapshot; running it requires its database schema and external service configuration in addition to the frontend.
 
-## Description
+## Start reading
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- [`src/main.ts`](src/main.ts)
+- [`prisma/schema.prisma`](prisma/schema.prisma)
+- [`test/`](test/)
 
-## Installation
+## Development
 
-```bash
-$ npm install
+Use Node.js and npm compatible with the versions recorded in the package manifest and lockfile. Each package is installed from its own directory.
+
+From the repository root:
+
+```sh
+npm ci
+npm run start:dev
 ```
 
-## Running the app
+Additional scripts in this package: `npm run build`, `npm test`.
 
-```bash
-# development
-$ npm run start
+The commands above start individual packages. Full-stack and microfrontend projects need their dependent services or remotes running as well.
 
-# watch mode
-$ npm run start:dev
+## Configuration
 
-# production mode
-$ npm run start:prod
-```
-
-## Test
-
-```bash
-# unit tests
-$ npm run test
-
-# e2e tests
-$ npm run test:e2e
-
-# test coverage
-$ npm run test:cov
-```
-
-## Support
-
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
-
-## Stay in touch
-
-- Author - [Kamil Myśliwiec](https://kamilmysliwiec.com)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
-
-## License
-
-Nest is [MIT licensed](LICENSE).
+The source reads `ALGOD_PORT`, `ALGOD_SERVER`, `ALGOD_TOKEN`, `ORANGE_DISTRIBUTOR_MAINNET`, `ORANGE_MINER_ADDRESS`, `ORANGE_MINER_APP_ID`, `WECOOP_CRUST_FACTORY_ADDRESS`, `WECOOP_CRUST_FACTORY_SECRET`, `WECOOP_NOTIFICATIONS_SECRET_KEY`, `WECOOP_NOTIFICATION_WALLET_ADDRESS`, `WECOOP_POLL_APP_ID`. Supply environment-specific values locally. Browser-exposed settings such as `VITE_` and `NEXT_PUBLIC_` variables are public configuration, not a place for private credentials.
